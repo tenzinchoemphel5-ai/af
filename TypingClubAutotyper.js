@@ -2,9 +2,9 @@
  * This script types for you automatically on typingclub.
  */
 
-// NOTE: When delay goes below 100 (in ms between two strokes), it might bug out and the result page will not be shown
-var minDelay = 70;
-var maxDelay = 100;
+// NOTE: When delay (in ms between two strokes) is too low, the site might bug out and the result page will not be shown
+var minDelay = 60;
+var maxDelay = 60;
 
 /**
  * @see https://stackoverflow.com/questions/8942678/keyboardevent-in-chrome-keycode-is-0/12522752#12522752
