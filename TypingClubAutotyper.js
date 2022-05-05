@@ -11,33 +11,34 @@
 var minDelay = 60;
 var maxDelay = 60;
 
-/**
- * @see https://stackoverflow.com/questions/8942678/keyboardevent-in-chrome-keycode-is-0/12522752#12522752
- */
-function simulateKey(chr, el) {
-  _simulateKey(chr, 'keydown', el);
-  _simulateKey(chr, 'keypress', el);
-}
-function _simulateKey(chr, type, el) {
-  var eventObj = document.createEventObject ?
-    document.createEventObject() : document.createEvent("Events");
+// /**
+//  * @see https://stackoverflow.com/questions/8942678/keyboardevent-in-chrome-keycode-is-0/12522752#12522752
+//  */
+// function simulateKey(chr, el) {
+//   _simulateKey(chr, 'keydown', el);
+//   _simulateKey(chr, 'keypress', el);
+// }
+// function _simulateKey(chr, type, el) {
+//   var eventObj = document.createEventObject ?
+//     document.createEventObject() : document.createEvent("Events");
 
-  if (eventObj.initEvent) {
-    eventObj.initEvent(type || "keydown", true, true);
-  }
+//   if (eventObj.initEvent) {
+//     eventObj.initEvent(type || "keydown", true, true);
+//   }
 
-  const keyCode = chr.charCodeAt(0);
-  eventObj.key = chr[0];
-  eventObj.keyCode = keyCode;
-  eventObj.which = keyCode;
-  eventObj.isTrusted = true;
+//   let keyCode = chr.charCodeAt(0);
 
-  el = el || document.body;
+//   eventObj.key = chr[0];
+//   eventObj.keyCode = keyCode;
+//   eventObj.which = keyCode;
+//   eventObj.isTrusted = true;
 
-  //console.log(keyCode, eventObj);
+//   el = el || document.body;
 
-  el.dispatchEvent ? el.dispatchEvent(eventObj) : el.fireEvent("onkeydown", eventObj); 
-}
+//   // console.log(keyCode, eventObj);
+
+//   el.dispatchEvent ? el.dispatchEvent(eventObj) : el.fireEvent("onkeydown", eventObj); 
+// }
 
 // document.addEventListener("keydown", function (e) {
 //   console.log('down', e);
@@ -53,7 +54,7 @@ function _simulateKey(chr, type, el) {
 // some more utilities
 
 const keyOverrides = {
-  ' ': ' '    // convert hardspace to normal space
+  [String.fromCharCode(160)]: ' '    // convert hardspace to normal space
 };
 
 function getTargetCharacters() {
@@ -65,6 +66,7 @@ function getTargetCharacters() {
 }
 
 function recordKey(chr) {
+  // send it straight to the internal API
   window.core.record_keydown_time(chr);
 }
 
