@@ -8,8 +8,56 @@
  */
 
 // NOTE: When delay (in ms between two strokes) is too low, the site might bug out and the result page will not be shown
-var minDelay = 60;
-var maxDelay = 60;
+const minDelay = 60;
+const maxDelay = 60;
+
+
+// some more utilities
+
+const keyOverrides = {
+  [String.fromCharCode(160)]: ' '    // convert hardspace to normal space
+};
+
+function getTargetCharacters() {
+  const els = Array.from(document.querySelectorAll('.token span.token_unit'));
+  const chrs = els
+    .map(el => {
+      // get individual letters to type
+      // special case: ENTER
+      if (el.firstChild?.classList?.contains('_enter')) {
+        debugger;
+        return '\n';
+      }
+      let text = el.textContent[0];
+      return text;
+    })
+    .map(c => keyOverrides.hasOwnProperty(c) ? keyOverrides[c] : c); // convert special characters
+  return chrs;
+}
+
+function recordKey(chr) {
+  // send it straight to the internal API
+  window.core.record_keydown_time(chr);
+}
+
+function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+
+async function autoPlay(finish) {
+  const chrs = getTargetCharacters();
+  for (let i = 0; i < chrs.length - (!finish); ++i) {
+    const c = chrs[i];
+    recordKey(c);
+    //console.log(c, c.charCodeAt());
+    await sleep(Math.random() * (maxDelay - minDelay) + minDelay);
+  }
+}
+
+// ############################################################################################################
+// old utilities
+// ############################################################################################################
+
 
 // /**
 //  * @see https://stackoverflow.com/questions/8942678/keyboardevent-in-chrome-keycode-is-0/12522752#12522752
@@ -51,37 +99,8 @@ var maxDelay = 60;
 
 
 
-// some more utilities
-
-const keyOverrides = {
-  [String.fromCharCode(160)]: ' '    // convert hardspace to normal space
-};
-
-function getTargetCharacters() {
-  const els = Array.from(document.querySelectorAll('.token span.token_unit'));
-  const chrs = els
-    .map(el => el.textContent[0]) // get individual letters to type
-    .map(c => keyOverrides.hasOwnProperty(c) ? keyOverrides[c] : c); // convert special characters
-  return chrs;
-}
-
-function recordKey(chr) {
-  // send it straight to the internal API
-  window.core.record_keydown_time(chr);
-}
-
-function sleep(ms) {
-  return new Promise(r => setTimeout(r, ms));
-}
-
-async function autoPlay(finish) {
-  const chrs = getTargetCharacters();
-  for (let i = 0; i < chrs.length - (!finish); ++i) {
-    const c = chrs[i];
-    recordKey(c);
-    //console.log(c, c.charCodeAt());
-    await sleep(Math.random() * (maxDelay - minDelay) + minDelay);
-  }
-}
+// ############################################################################################################
+// go!
+// ############################################################################################################
 
 autoPlay(true);
