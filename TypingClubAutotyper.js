@@ -12,7 +12,6 @@ const minDelay = 60;
 const maxDelay = 60;
 
 
-// some more utilities
 
 const keyOverrides = {
   [String.fromCharCode(160)]: ' '    // convert hardspace to normal space
@@ -22,10 +21,9 @@ function getTargetCharacters() {
   const els = Array.from(document.querySelectorAll('.token span.token_unit'));
   const chrs = els
     .map(el => {
-      // get individual letters to type
-      // special case: ENTER
+      // get letter to type from each letter DOM element
       if (el.firstChild?.classList?.contains('_enter')) {
-        debugger;
+        // special case: ENTER
         return '\n';
       }
       let text = el.textContent[0];
